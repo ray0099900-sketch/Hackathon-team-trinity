@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Hackathon | Team Structure</title>
+
+<style>
+:root {
+    --bg: #0b1220;
+    --card: #141f30;
+    --text: #edf4f5;
+    --muted: #a4b4c1;
+    --green: #36d399;
+    --blue: #60a5fa;
+    --orange: #fbbf24;
+    --purple: #c084fc;
+    --border: #29384b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #123e35, #10263c, #172044);
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: white;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #c5e8dd;
+    font-size: 17px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(54,211,153,.15);
+    color: var(--green);
+    padding: 6px 15px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.section-title {
+    font-size: 27px;
+    margin: 35px 0 22px;
+    border-left: 4px solid var(--green);
+    padding-left: 14px;
+}
+
+.intro {
+    color: var(--muted);
+    max-width: 850px;
+    margin-bottom: 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.stat {
+    background: var(--card);
+    padding: 22px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.stat h2 {
+    color: var(--green);
+    font-size: 30px;
+}
+
+.stat p {
+    color: var(--muted);
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.role-card {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: transform .2s, border-color .2s;
+}
+
+.role-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+.role-number {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.role-card h3 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.role-card .subtitle {
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.role-card h4 {
+    margin: 18px 0 7px;
+}
+
+ul {
+    padding-left: 21px;
+}
+
+li {
+    margin: 5px 0;
+    color: #d0dce5;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.skill {
+    background: #25364a;
+    color: #d6e8ef;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.blue { color: var(--blue); }
+.green { color: var(--green); }
+.orange { color: var(--orange); }
+.purple { color: var(--purple); }
+
+.output {
+    background: #1c2e3b;
+    padding: 13px;
+    margin-top: 18px;
+    border-radius: 8px;
+    border-left: 3px solid var(--green);
+}
+
+.output strong {
+    color: var(--green);
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #1c2b3c;
+    color: var(--green);
+}
+
+td {
+    background: var(--card);
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.step h3 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.check-card {
+    background: var(--card);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.check-card h3 {
+    margin-bottom: 12px;
+}
+
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 9px 0;
+    color: #d0dce5;
+    cursor: pointer;
+}
+
+.check-item input {
+    margin-top: 6px;
+    accent-color: var(--green);
+    width: 16px;
+    height: 16px;
+}
+
+.check-item:has(input:checked) span {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+.progress {
+    height: 9px;
+    background: #29384b;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: width .3s;
+}
+
+.rules {
+    background: linear-gradient(135deg, #123a30, #142c3b);
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid #28614e;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+}
+
+button {
+    background: var(--green);
+    color: #092018;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #70e9b5;
+}
+
+@media(max-width: 750px) {
+    .role-grid, .workflow {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 45px 15px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .role-card, .stat, .step, .check-card, td {
+        background: white;
+        color: black;
+        border: 1px solid #aaa;
+        break-inside: avoid;
+    }
+
+    .role-card li, .check-item, .intro {
+        color: black;
+    }
+
+    button {
+        display: none;
+    }
+
+    header {
+        background: white;
+        color: black;
+    }
+
+    header h1, header p {
+        color: black;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="tag">CLIMATE INNOVATION LAB</span>
+    <h1>Climate Hackathon</h1>
+    <p>Team Structure, Roles & Responsibilities</p>
+    <p>Four Members | Software Development | One-Day Competition</p>
+</header>
+
+<main class="container">
+
+<section>
+    <h2 class="section-title">Our Mission</h2>
+    <p class="intro">
+        Our goal is to develop an innovative, practical and scientifically
+        credible software solution to a climate-change problem.
+        We aim to combine programming, environmental research,
+        data analysis and effective communication to create a
+        functional prototype within the limited competition time.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <h2>04</h2>
+            <p>Team Members</p>
+        </div>
+        <div class="stat">
+            <h2>01</h2>
+            <p>Competition Day</p>
+        </div>
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Team Collaboration</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Team Roles & Responsibilities</h2>
+    <p class="intro">
+        Each member has a primary responsibility and a specific area
+        of expertise. All members must collaborate and understand
+        the overall project.
+    </p>
+
+    <div class="role-grid">
+
+        <!-- MEMBER 1 -->
+        <article class="role-card">
+            <div class="role-number blue">MEMBER 01</div>
+            <h3>Team Leader & Backend Developer</h3>
+            <p class="subtitle">The Brain of the Project</p>
+
+            <p>
+                Responsible for the technical foundation, programming
+                logic and integration of the entire application.
+            </p>
+
+            <h4>Responsibilities</h4>
+            <ul>
+                <li>Understand the problem statement and convert it into technical requirements.</li>
+                <li>Design the overall software architecture.</li>
+                <li>Write Python programs, functions and application logic.</li>
+                <li>Process information received from the frontend.</li>
+                <li>Connect APIs and external data sources.</li>
+                <li>Integrate AI models when necessary.</li>
+                <li>Connect frontend, backend and other modules.</li>
+                <li>Manage GitHub and coordinate code integration.</li>
+                <li>Ensure that the complete application runs correctly.</li>
+            </ul>
+
+            <h4>Required Skills</h4>
+            <div class="skills">
+                <span class="skill">Python</span>
+                <span class="skill">Functions</span>
+                <span class="skill">APIs</span>
+                <span class="skill">JSON</span>
+                <span class="skill">Pandas</span>
+                <span class="skill">GitHub</span>
+            </div>
+
+            <div class="output">
+                <strong>Expected Output:</strong>
+                A functioning backend that processes data and
+                produces correct results.
+            </div>
+        </article>
+
+        <!-- MEMBER 2 -->
+        <article class="role-card">
+            <div class="role-number green">MEMBER 02</div>
+            <h3>Frontend & UI/UX Developer</h3>
+            <p class="subtitle">The Face of the Project</p>
+
+            <p>
+                Responsible for designing the application interface
+                and making the solution attractive, interactive
+                and easy to use.
+            </p>
+
+            <h4>Responsibilities</h4>
+            <ul>
+                <li>Design the homepage and dashboard.</li>
+                <li>Create buttons, input fields and navigation.</li>
+                <li>Develop forms for user input.</li>
+                <li>Display graphs, maps and analysis results.</li>
+                <li>Ensure compatibility with laptops and smartphones.</li>
+                <li>Maintain consistent colours, fonts and layouts.</li>
+                <li>Improve the user experience.</li>
+                <li>Connect interface components to backend functions.</li>
+            </ul>
+
+            <h4>Required Skills</h4>
+            <div class="skills">
+                <span class="skill">Streamlit</span>
+                <span class="skill">Python</span>
+                <span class="skill">HTML/CSS</span>
+                <span class="skill">Plotly</span>
+                <span class="skill">UI/UX</span>
+            </div>
+
+            <div class="output">
+                <strong>Expected Output:</strong>
+                A clean, interactive and responsive application
+                that users can easily understand.
+            </div>
+        </article>
+
+        <!-- MEMBER 3 -->
+        <article class="role-card">
+            <div class="role-number orange">MEMBER 03</div>
+            <h3>Climate Researcher & Data Analyst</h3>
+            <p class="subtitle">The Scientific Foundation</p>
+
+            <p>
+                Responsible for ensuring that the proposed solution
+                addresses a real environmental problem using
+                reliable scientific information.
+            </p>
+
+            <h4>Responsibilities</h4>
+            <ul>
+                <li>Research the assigned environmental problem.</li>
+                <li>Identify its causes and consequences.</li>
+                <li>Find credible scientific information and datasets.</li>
+                <li>Collect and organize environmental data.</li>
+                <li>Identify useful variables and indicators.</li>
+                <li>Calculate relevant environmental measurements.</li>
+                <li>Develop scientifically justified formulas and scoring methods.</li>
+                <li>Verify the accuracy of calculations and predictions.</li>
+                <li>Explain the environmental impact of the solution.</li>
+            </ul>
+
+            <h4>Required Skills</h4>
+            <div class="skills">
+                <span class="skill">Environmental Science</span>
+                <span class="skill">Statistics</span>
+                <span class="skill">Data Analysis</span>
+                <span class="skill">Excel</span>
+                <span class="skill">Pandas</span>
+                <span class="skill">Research</span>
+            </div>
+
+            <div class="output">
+                <strong>Expected Output:</strong>
+                Reliable datasets, scientific calculations,
+                research evidence and validation.
+            </div>
+        </article>
+
+        <!-- MEMBER 4 -->
+        <article class="role-card">
+            <div class="role-number purple">MEMBER 04</div>
+            <h3>Product Strategist, Testing & Presentation Lead</h3>
+            <p class="subtitle">The Voice of the Project</p>
+
+            <p>
+                Responsible for making the solution practical,
+                reliable and convincing to users and judges.
+            </p>
+
+            <h4>Responsibilities</h4>
+            <ul>
+                <li>Identify target users and their needs.</li>
+                <li>Evaluate the practicality of the proposed solution.</li>
+                <li>Help select essential and optional features.</li>
+                <li>Prepare user scenarios and demonstration cases.</li>
+                <li>Test the application from a user's perspective.</li>
+                <li>Identify bugs and incorrect outputs.</li>
+                <li>Coordinate testing and improvements.</li>
+                <li>Prepare presentation slides.</li>
+                <li>Explain the problem, innovation and impact.</li>
+                <li>Coordinate the final demonstration and answer judges' questions.</li>
+            </ul>
+
+            <h4>Required Skills</h4>
+            <div class="skills">
+                <span class="skill">Problem Solving</span>
+                <span class="skill">Testing</span>
+                <span class="skill">PowerPoint</span>
+                <span class="skill">Presentation</span>
+                <span class="skill">Product Design</span>
+                <span class="skill">Python Basics</span>
+            </div>
+
+            <div class="output">
+                <strong>Expected Output:</strong>
+                A tested product, a clear presentation and
+                a convincing demonstration.
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Competition-Day Responsibilities</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Competition Stage</th>
+                    <th>Primary Owner</th>
+                    <th>Supporting Members</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Understanding the problem</td><td>Member 4</td><td>All Members</td></tr>
+                <tr><td>Scientific research</td><td>Member 3</td><td>Member 1</td></tr>
+                <tr><td>Technical planning</td><td>Member 1</td><td>All Members</td></tr>
+                <tr><td>Interface development</td><td>Member 2</td><td>Member 1</td></tr>
+                <tr><td>Data processing</td><td>Member 1 & 3</td><td>—</td></tr>
+                <tr><td>Testing</td><td>Member 4</td><td>All Members</td></tr>
+                <tr><td>Presentation</td><td>Member 4</td><td>All Members</td></tr>
+                <tr><td>Final demonstration</td><td>All Members</td><td>All Members</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Team Workflow</h2>
+
+    <div class="workflow">
+        <div class="step">
+            <h3>01. Problem Understanding</h3>
+            All members analyse the problem statement and
+            identify the environmental challenge.
+        </div>
+
+        <div class="step">
+            <h3>02. Research & Planning</h3>
+            Member 3 researches the problem while Member 1
+            prepares the technical approach.
+        </div>
+
+        <div class="step">
+            <h3>03. Development</h3>
+            Member 1 develops the backend while Member 2
+            builds the frontend.
+        </div>
+
+        <div class="step">
+            <h3>04. Integration</h3>
+            All components are connected into one
+            functional application.
+        </div>
+
+        <div class="step">
+            <h3>05. Testing</h3>
+            Member 4 coordinates testing and all members
+            fix identified problems.
+        </div>
+
+        <div class="step">
+            <h3>06. Presentation</h3>
+            The team demonstrates the working prototype
+            and explains its environmental benefits.
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Individual Preparation Checklist</h2>
+    <p class="intro">
+        Track the preparation progress of each team member.
+        Mark tasks as completed as you learn them.
+    </p>
+
+    <div id="progress-text">0% Completed</div>
+    <div class="progress">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div id="checklists">
+
+        <div class="check-card">
+            <h3 class="blue">Member 1 – Backend Developer</h3>
+            <label class="check-item"><input type="checkbox"><span>Python fundamentals</span></label>
+            <label class="check-item"><input type="checkbox"><span>Functions and modules</span></label>
+            <label class="check-item"><input type="checkbox"><span>APIs and JSON</span></label>
+            <label class="check-item"><input type="checkbox"><span>GitHub basics</span></label>
+        </div>
+
+        <div class="check-card">
+            <h3 class="green">Member 2 – Frontend Developer</h3>
+            <label class="check-item"><input type="checkbox"><span>Streamlit fundamentals</span></label>
+            <label class="check-item"><input type="checkbox"><span>Forms and buttons</span></label>
+            <label class="check-item"><input type="checkbox"><span>Dashboard creation</span></label>
+            <label class="check-item"><input type="checkbox"><span>Responsive design</span></label>
+        </div>
+
+        <div class="check-card">
+            <h3 class="orange">Member 3 – Researcher</h3>
+            <label class="check-item"><input type="checkbox"><span>Climate change fundamentals</span></label>
+            <label class="check-item"><input type="checkbox"><span>Environmental datasets</span></label>
+            <label class="check-item"><input type="checkbox"><span>Basic statistics</span></label>
+            <label class="check-item"><input type="checkbox"><span>Data visualization</span></label>
+        </div>
+
+        <div class="check-card">
+            <h3 class="purple">Member 4 – Presentation Lead</h3>
+            <label class="check-item"><input type="checkbox"><span>Problem analysis</span></label>
+            <label class="check-item"><input type="checkbox"><span>Software testing</span></label>
+            <label class="check-item"><input type="checkbox"><span>Presentation preparation</span></label>
+            <label class="check-item"><input type="checkbox"><span>Product demonstration</span></label>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Our Team Principles</h2>
+
+    <div class="rules">
+        <h3>One Team, One Solution</h3>
+        <br>
+        <ul>
+            <li>Every member must understand the complete project.</li>
+            <li>Each person should take responsibility for their assigned role.</li>
+            <li>Important technical and scientific decisions should involve the team.</li>
+            <li>Members must communicate progress and difficulties regularly.</li>
+            <li>Do not spend excessive time on unnecessary features.</li>
+            <li>Prioritize a working prototype over a complicated incomplete system.</li>
+            <li>Test the application before presenting it.</li>
+            <li>Never present estimated or simulated results as real measurements.</li>
+        </ul>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Our Final Objective</h2>
+    <p class="intro">
+        Our ultimate objective is to combine programming,
+        scientific research, environmental understanding and
+        effective communication to develop a practical solution
+        to the climate-change challenge assigned during the hackathon.
+    </p>
+
+    <button onclick="window.print()">Print / Save as PDF</button>
+</section>
+
+</main>
+
+<footer>
+    <h3>CLIMATE INNOVATION LAB</h3>
+    <p>Think Scientifically. Build Innovatively. Create Impact.</p>
+    <p>Climate Hackathon | Team Preparation</p>
+</footer>
+
+<script>
+const checkboxes = document.querySelectorAll(
+    '#checklists input[type="checkbox"]'
+);
+
+function updateProgress() {
+    const completed = [...checkboxes].filter(
+        checkbox => checkbox.checked
+    ).length;
+
+    const percentage = Math.round(
+        completed / checkboxes.length * 100
+    );
+
+    document.getElementById("progress-bar")
+        .style.width = percentage + "%";
+
+    document.getElementById("progress-text")
+        .textContent = percentage + "% Completed";
+}
+
+checkboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", updateProgress);
+});
+
+updateProgress();
+</script>
+
+</body>
+</html>
